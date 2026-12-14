@@ -8,8 +8,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400..800&amp;display=swap">
-<link rel="stylesheet" href="./style.css?v=3">
-<script type="module" src="./app.mjs?v=4"></script>
+<link rel="stylesheet" href="./style.css?v=4">
+<script type="module" src="./app.mjs?v=5"></script>
 </head>
 <body>
 <main>
@@ -45,6 +45,11 @@
       <h2 id="delta-title">전일 대비 기온 변화</h2>
       <p id="delta" class="delta-value">—</p>
       <p id="comparison">비교할 일별 기록이 필요합니다.</p>
+      <figure class="trend" aria-labelledby="trend-title">
+        <figcaption id="trend-title">최근 7일 기온 추이 <span>KST</span></figcaption>
+        <canvas id="trend-chart" width="560" height="174" role="img" hidden></canvas>
+        <p id="trend-note">보관된 기온이 아직 없습니다.</p>
+      </figure>
     </section>
   </div>
 

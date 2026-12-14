@@ -107,7 +107,17 @@ dt, p { font-size: .9rem; line-height: 1.6; }
 dd { margin-top: 4px; font-weight: 650; font-size: .92rem; }
 .delta { background: #e1eee5; }
 .delta-value { color: var(--green); font-size: clamp(2.2rem, 6vw, 3.65rem); font-weight: 650; letter-spacing: -.06em; margin: 23px 0 5px; }
-.delta p:last-child, .section-heading p, .notice { color: var(--muted); }
+#comparison, #trend-note, .section-heading p, .notice { color: var(--muted); }
+.trend {
+  margin: 22px 0 0;
+  padding-top: 14px;
+  border-top: 1px solid #bed3c5;
+}
+.trend figcaption { display: flex; justify-content: space-between; gap: 10px; font-size: .9rem; font-weight: 700; }
+.trend figcaption span { color: var(--muted); font-size: .76rem; font-weight: 500; }
+.trend canvas { width: 100%; height: auto; margin-top: 6px; color: var(--green); }
+#trend-note { font-size: .8rem; margin-top: 4px; }
+#trend-note:empty { display: none; }
 .history, .simulation { margin-top: 16px; background: #fff; border: 1px solid var(--line); }
 .section-heading p { margin-top: 5px; }
 #count { font-weight: 700; color: var(--green); white-space: nowrap; }

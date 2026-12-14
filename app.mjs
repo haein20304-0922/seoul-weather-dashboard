@@ -29,6 +29,66 @@ function difference(value) {
   return (value > 0 ? '+' : '') + temperature(value) + ' °C';
 }
 
+function renderTrend(daily) {
+  const chart = byId('trend-chart');
+  const note = byId('trend-note');
+  chart.hidden = !daily.length;
+  if (!daily.length) {
+    note.textContent = '보관된 기온이 아직 없습니다.';
+    return;
+  }
+
+  const dayNumber = row => Date.parse(row.date) / 86400000;
+  const latest = dayNumber(daily[0]);
+  const recent = daily.filter(row => latest - dayNumber(row) < 7).reverse();
+  chart.setAttribute('aria-label', recent.map(row => row.date + ' ' + temperature(row.value) + ' °C').join(', '));
+  note.textContent = recent.length === 1 ? '다음 기록이 저장되면 추이를 비교할 수 있어요.' : '';
+  const ctx = chart.getContext('2d');
+  if (!ctx) return;
+  const ink = getComputedStyle(chart).color;
+  const values = recent.map(row => row.value);
+  const low = Math.min(...values) - 0.5;
+  const high = Math.max(...values) + 0.5;
+  const first = dayNumber(recent[0]);
+  const points = recent.map(row => ({
+    row,
+    x: first === latest ? 280 : 64 + 432 * (dayNumber(row) - first) / (latest - first),
+    y: 109 - 66 * (row.value - low) / (high - low),
+  }));
+
+  ctx.clearRect(0, 0, chart.width, chart.height);
+  ctx.strokeStyle = ink;
+  ctx.fillStyle = ink;
+  ctx.globalAlpha = 0.22;
+  ctx.beginPath();
+  ctx.moveTo(20, 124);
+  ctx.lineTo(540, 124);
+  ctx.stroke();
+  ctx.globalAlpha = 1;
+  ctx.lineWidth = 3;
+  ctx.lineJoin = 'round';
+  ctx.beginPath();
+  for (const [index, point] of points.entries()) {
+    const previous = points[index - 1];
+    if (!previous || dayNumber(point.row) - dayNumber(previous.row) !== 1) {
+      ctx.moveTo(point.x, point.y);
+    } else {
+      ctx.lineTo(point.x, point.y);
+    }
+  }
+  ctx.stroke();
+  ctx.textAlign = 'center';
+  for (const {row, x, y} of points) {
+    ctx.beginPath();
+    ctx.arc(x, y, 6, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.font = 'bold 23px system-ui';
+    ctx.fillText(temperature(row.value) + '°', x, y - 15);
+    ctx.font = '20px system-ui';
+    ctx.fillText(row.date.slice(5).replace('-', '.'), x, 156);
+  }
+}
+
 function render(state, label, description, code = 'none') {
   const last = records[0];
   const publishedDays = new Set(archive.map(record => record.date));
@@ -49,6 +109,7 @@ function render(state, label, description, code = 'none') {
     ? '연속된 KST 날짜의 기록이 필요합니다.'
     : latestDaily.date + ' 기준 · 일별 기록의 기온으로 계산';
   byId('count').textContent = daily.length + '일';
+  renderTrend(daily);
   byId('announcement').textContent = label + '. ' + description;
   const body = byId('history');
   body.replaceChildren();
