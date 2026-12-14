@@ -12,6 +12,37 @@ body { margin: 0; }
 main { width: min(1060px, calc(100% - 48px)); margin: 66px auto; }
 h1, h2, p, dl, dd { margin: 0; }
 h1 { font-size: clamp(2.1rem, 5vw, 3.5rem); font-weight: 800; letter-spacing: -.045em; line-height: 1.2; }
+.weather-mark {
+  position: relative;
+  display: inline-block;
+  width: .96em;
+  height: .85em;
+  margin-left: .1em;
+  vertical-align: -.04em;
+  color: var(--green);
+}
+.weather-mark::before {
+  position: absolute;
+  top: .04em;
+  right: .03em;
+  width: .48em;
+  height: .48em;
+  border: .045em solid currentColor;
+  border-radius: 50%;
+  background: #e1eee5;
+  content: "";
+}
+.weather-mark::after {
+  position: absolute;
+  bottom: .04em;
+  left: 0;
+  width: .74em;
+  height: .42em;
+  border: .045em solid currentColor;
+  border-radius: .38em .45em .25em .25em;
+  background: #f3f6f2;
+  content: "";
+}
 h2 { font-size: 1.16rem; letter-spacing: -.03em; }
 a { color: inherit; text-underline-offset: 4px; }
 .page-header, .card-top, .section-heading { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
