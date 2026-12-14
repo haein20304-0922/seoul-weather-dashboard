@@ -15,33 +15,45 @@ h1 { font-size: clamp(2.1rem, 5vw, 3.5rem); font-weight: 800; letter-spacing: -.
 .weather-mark {
   position: relative;
   display: inline-block;
-  width: .96em;
-  height: .85em;
-  margin-left: .1em;
-  vertical-align: -.04em;
+  width: .84em;
+  height: .75em;
+  margin-left: .12em;
+  vertical-align: -.015em;
   color: var(--green);
 }
 .weather-mark::before {
   position: absolute;
-  top: .04em;
-  right: .03em;
-  width: .48em;
-  height: .48em;
-  border: .045em solid currentColor;
+  top: .03em;
+  right: .02em;
+  width: .42em;
+  height: .42em;
+  border: .035em solid currentColor;
   border-radius: 50%;
   background: #e1eee5;
   content: "";
 }
 .weather-mark::after {
   position: absolute;
-  bottom: .04em;
+  bottom: .07em;
   left: 0;
-  width: .74em;
-  height: .42em;
-  border: .045em solid currentColor;
-  border-radius: .38em .45em .25em .25em;
+  width: .69em;
+  height: .28em;
+  border: .035em solid currentColor;
+  border-radius: .2em;
   background: #f3f6f2;
   content: "";
+}
+.weather-mark span {
+  position: absolute;
+  z-index: 1;
+  top: .22em;
+  left: .13em;
+  width: .32em;
+  height: .22em;
+  border: .035em solid currentColor;
+  border-bottom: 0;
+  border-radius: .25em .25em 0 0;
+  background: #f3f6f2;
 }
 h2 { font-size: 1.16rem; letter-spacing: -.03em; }
 a { color: inherit; text-underline-offset: 4px; }
