@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f3f6f2">
+<title>서울 날씨 대시보드</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400..800&amp;display=swap">
+<link rel="stylesheet" href="./style.css?v=3">
+<script type="module" src="./app.mjs?v=4"></script>
+</head>
+<body>
+<main>
+  <header class="page-header">
+    <div>
+      <p class="location"><span aria-hidden="true">⌖</span> 대한민국 · 서울</p>
+      <h1>서울 날씨 대시보드</h1>
+    </div>
+    <button id="refresh" class="primary" type="button">실시간 조회</button>
+  </header>
+
+  <div class="overview">
+    <section class="current" aria-labelledby="current-title">
+      <div class="card-top">
+        <h2 id="current-title">서울 기온 <span class="measurement">지상 2m</span></h2>
+        <span id="status" class="status" data-state="idle">조회 대기</span>
+      </div>
+      <div class="temperature-display">
+        <div class="temperature"><strong id="value">—</strong><span>°C</span></div>
+        <div class="temperature-icon" aria-hidden="true"><span></span></div>
+      </div>
+      <p id="value-label">기온을 확인하려면 실시간으로 조회하세요.</p>
+      <p id="guidance" hidden></p>
+      <dl>
+        <div><dt>출처 시각</dt><dd id="time">—</dd></div>
+        <div><dt>조회 시각</dt><dd id="collected">—</dd></div>
+        <div><dt>기준 시간대</dt><dd>Asia/Seoul (KST, UTC+09:00)</dd></div>
+        <div><dt>출처</dt><dd><a href="https://open-meteo.com/en/docs">Open-Meteo ↗</a></dd></div>
+      </dl>
+    </section>
+
+    <section class="delta" aria-labelledby="delta-title">
+      <h2 id="delta-title">전일 대비 기온 변화</h2>
+      <p id="delta" class="delta-value">—</p>
+      <p id="comparison">비교할 일별 기록이 필요합니다.</p>
+    </section>
+  </div>
+
+  <section class="history" aria-labelledby="history-title">
+    <div class="section-heading">
+      <div>
+        <h2 id="history-title">일별 기온 기록</h2>
+        <p>날짜별 보관 기록입니다. 보관된 값이 없는 날짜에는 이 브라우저의 조회 기록이 표시됩니다.</p>
+      </div>
+      <span id="count">0일</span>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">날짜 (KST)</th><th scope="col">출처 시각</th><th scope="col">조회 시각</th><th scope="col">기온</th><th scope="col">전일 대비</th><th scope="col">출처</th></tr></thead>
+        <tbody id="history"><tr><td colspan="6">아직 저장된 기록이 없습니다.</td></tr></tbody>
+      </table>
+    </div>
+    <p id="storage-note" class="notice" hidden></p>
+  </section>
+
+  <section class="simulation" aria-labelledby="simulation-title">
+    <div class="section-heading">
+      <div>
+        <h2 id="simulation-title">장애 재현</h2>
+        <p>합성 응답으로 오류 유형과 마지막 정상값을 확인합니다.</p>
+      </div>
+    </div>
+    <div class="controls">
+      <label for="scenario">오류 유형</label>
+      <select id="scenario">
+        <option value="timeout">외부 응답 지연</option>
+        <option value="auth">접근 거부 (401)</option>
+        <option value="rate_limit">호출 제한 (429)</option>
+        <option value="offline">오프라인</option>
+        <option value="schema_error">응답 형식 변경</option>
+      </select>
+      <button id="simulate" type="button">장애 재현하기</button>
+      <button id="recover" type="button" hidden>재시도 · D2 복구</button>
+    </div>
+    <p class="notice">ALEPH T04 공식 합성 자료로 재현합니다. 합성 기록은 위의 실제 일별 기록과 별도로 표시됩니다.</p>
+    <div id="demo-result" class="demo-result" hidden aria-live="polite">
+      <p id="demo-status"></p>
+      <p id="demo-value"></p>
+      <p id="demo-action"></p>
+      <ul id="demo-history"></ul>
+    </div>
+  </section>
+  <p id="announcement" class="screen-reader" role="status"></p>
+</main>
+</body>
+</html>
